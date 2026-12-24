@@ -91,14 +91,12 @@ function updateNeckGuide(selectedLength, lang = certLang()) {
     lengths.forEach(len => {
         const path = document.getElementById('g' + len);
         if (!path) return;
-        path.classList.toggle('active', len === selectedLength);
-        if (len === selectedLength) {
-            path.setAttribute('stroke', '#D4AF37');
-            path.setAttribute('stroke-width', '3.5');
-        } else {
-            path.setAttribute('stroke', '#e3dccd');
-            path.setAttribute('stroke-width', '2');
-        }
+        const isSelected = String(len) === String(selectedLength);
+        path.classList.toggle('active', isSelected);
+        path.style.stroke = isSelected ? '#D4AF37' : '#e3dccd';
+        path.style.strokeWidth = isSelected ? '3.8' : '2';
+        path.setAttribute('stroke', isSelected ? '#D4AF37' : '#e3dccd');
+        path.setAttribute('stroke-width', isSelected ? '3.8' : '2');
     });
 
     const hintEl = document.getElementById('lengthHint');
@@ -186,6 +184,7 @@ function updateCertificate() {
         chainGroup?.classList.add('chain-disabled');
         if (chainRow) chainRow.style.display = 'none';
         if (charmsRow) charmsRow.style.display = 'none';
+        updateNeckGuide(null, lang);
         const hintEl = document.getElementById('lengthHint');
         if (hintEl) hintEl.textContent = lang === 'en' ? 'Not applicable.' : 'لا ينطبق.';
     }
