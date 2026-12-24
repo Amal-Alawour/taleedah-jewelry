@@ -240,7 +240,7 @@
                 <div class="product-info">
                     <span class="product-tag">أثر جدة — منظر بالعرض</span>
                     <h3>نواة جدة — بالعرض</h3>
-                    <p>شكل القطعة كما تظهر بالعرض مع إمكانية اختيار قطعة واحدة أو أكثر على السلسلة.</p>
+                    <p>شكل القطعة كما تظهر بالعرض مع إمكانية اختيار قطعة واحدة أو قطعتين أو ثلاث قطع على السلسلة.</p>
                     <div class="product-actions">
                         <span class="price">نموذج تجريبي — قيد التقييم</span>
                         <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('jed')"><i class="fas fa-bookmark"></i> <span>سجلي اهتمامك</span></a>
@@ -308,7 +308,7 @@
         <div class="customize-head">
             <span class="teaser-badge">✨ خاص بقطعتكِ</span>
             <h2>صممي قطعتكِ واحصلي على شهادة باسمكِ</h2>
-            <p>اختاري القطعة والتشطيب وطول السلسلة، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ.</p>
+            <p>اختاري القطعة والتشطيب وطول السلسلة وعدد التعليقات، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ.</p>
         </div>
 
         <div class="customize-grid">
@@ -364,7 +364,7 @@
                 </div>
 
                 <div class="opt-group" id="chainGroup">
-                    <span class="opt-label">٣. خيارات السلسلة</span>
+                    <span class="opt-label">٣. خيارات السلسلة وعدد التعليقات</span>
                     <div class="length-pills">
                         <label class="pill"><input type="radio" name="chain" value="40" onchange="updateCertificate()"><span>40 <small>سم</small></span></label>
                         <label class="pill"><input type="radio" name="chain" value="45" checked onchange="updateCertificate()"><span>45 <small>سم</small></span></label>
@@ -374,6 +374,28 @@
                         <label class="pill"><input type="radio" name="chain" value="none" onchange="updateCertificate()"><span>بدون سلسلة</span></label>
                     </div>
                     <p class="length-hint" id="lengthHint"></p>
+
+                    <!-- مخطط مقاسات السلسلة على الرقبة -->
+                    <div class="neck-guide" id="neckGuideBox" aria-hidden="true">
+                        <svg viewBox="0 0 200 150" width="100%" height="130">
+                            <path d="M70 10 Q70 40 40 55 L20 70 L20 150 M130 10 Q130 40 160 55 L180 70 L180 150" fill="none" stroke="#c9c2b4" stroke-width="2" />
+                            <path id="g40" d="M75 30 Q100 62 125 30" fill="none" stroke="#e3dccd" stroke-width="2" />
+                            <path id="g45" d="M74 30 Q100 78 126 30" fill="none" stroke="#e3dccd" stroke-width="2" />
+                            <path id="g50" d="M73 30 Q100 94 127 30" fill="none" stroke="#e3dccd" stroke-width="2" />
+                            <path id="g55" d="M72 30 Q100 112 128 30" fill="none" stroke="#e3dccd" stroke-width="2" />
+                            <path id="g60" d="M71 30 Q100 130 129 30" fill="none" stroke="#e3dccd" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <!-- اختيار عدد التعليقات على السلسلة -->
+                    <div class="sub-opt-box" id="charmCountGroup">
+                        <span class="opt-label" style="font-size: 14px;">عدد التعليقات على السلسلة</span>
+                        <div class="length-pills">
+                            <label class="pill"><input type="radio" name="charmCount" value="1" checked onchange="updateCertificate()"><span>قطعة واحدة <small>(1)</small></span></label>
+                            <label class="pill"><input type="radio" name="charmCount" value="2" onchange="updateCertificate()"><span>قطعتان <small>(2)</small></span></label>
+                            <label class="pill"><input type="radio" name="charmCount" value="3" onchange="updateCertificate()"><span>3 قطع <small>(3)</small></span></label>
+                        </div>
+                    </div>
 
                     <div class="sub-opt-box" id="chainTypeGroup">
                         <span class="opt-label" style="font-size: 14px;">نوع السلسلة</span>
@@ -440,6 +462,10 @@
                                     <th>السلسلة<small>Chain</small></th>
                                     <td id="cChain"></td>
                                 </tr>
+                                <tr id="cCharmsRow">
+                                    <th>عدد التعليقات<small>Charms</small></th>
+                                    <td id="cCharms"></td>
+                                </tr>
                                 <tr>
                                     <th>الأحجار<small>Stones</small></th>
                                     <td id="cStones"></td>
@@ -491,20 +517,20 @@
         </div>
     </div>
 
-    <!-- زر ونافذة شات خدمة عملاء تليدة -->
+    <!-- زر ونافذة شات خدمة عملاء تليد -->
     <div id="taleed-chat-widget" dir="rtl">
-        <button id="chat-toggle-btn" type="button" aria-label="فتح مساعد تليدة">
+        <button id="chat-toggle-btn" type="button" aria-label="فتح مساعد تليد">
             تحتاجين مساعدة؟
         </button>
 
         <div id="chat-window" hidden>
             <div id="chat-header">
-                <span>مساعد تليدة</span>
+                <span>مساعد تليد</span>
                 <button id="chat-close-btn" type="button" aria-label="إغلاق">×</button>
             </div>
 
             <div id="chat-messages">
-                <div class="bot-msg">أهلاً بكِ في تليدة! اسأليني عن القطع، التشطيب، تعليقات الساعات، أو بطاقة QR.</div>
+                <div class="bot-msg">أهلاً بكِ في تليد! اسأليني عن القطع، التشطيب، تعليقات الساعات، أو بطاقة QR.</div>
             </div>
 
             <div id="chat-input-area">
