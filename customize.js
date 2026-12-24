@@ -433,3 +433,18 @@ document.querySelectorAll('input[name="chain"]').forEach(radio => {
         }
     });
 });
+
+async function sendTaleedMessage(userMessage) {
+  const response = await fetch("https://YOUR-WORKER-URL/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: userMessage })
+  });
+
+  if (!response.ok) {
+    throw new Error("تعذر الاتصال بالمساعد حالياً");
+  }
+
+  const data = await response.json();
+  return data.reply;
+}
