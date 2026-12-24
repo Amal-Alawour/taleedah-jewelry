@@ -372,3 +372,177 @@ html[dir="ltr"] .certificate { direction: rtl; }
     .cert-footer { grid-template-columns: 1.4fr auto auto; }
     .cert-meta { grid-column: auto; }
 }
+/* ==========================================
+   تليدة — لمسة مودرن وتحريرية (Modern Editorial)
+   ========================================== */
+:root {
+    --t-obsidian: #0e1a14;
+    --t-forest: #1f2e26;
+    --t-ivory: #faf8f4;
+    --t-card: #ffffff;
+    --t-gold: #c9a23f;
+    --t-gold-soft: rgba(201, 162, 63, 0.22);
+    --t-ink: #1a241f;
+    --t-muted: #5c6862;
+    --t-radius: 18px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--t-ivory);
+    color: var(--t-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* هيدر زجاجي حديث */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(14, 26, 20, 0.92) !important;
+    border-bottom: 1px solid var(--t-gold-soft);
+}
+
+/* بطاقات المعرض */
+.product-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.product-item {
+    display: flex;
+    flex-direction: column;
+    background: var(--t-card);
+    border: 1px solid rgba(26, 36, 31, 0.08);
+    border-radius: var(--t-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(14, 26, 20, 0.05);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--t-gold-soft);
+    box-shadow: 0 18px 40px rgba(14, 26, 20, 0.11);
+}
+
+.product-visual {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f1ede4;
+}
+
+.product-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.product-item:hover .product-visual img {
+    transform: scale(1.04);
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.product-actions {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(26, 36, 31, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* قسم التخصيص والشهادة الثابتة */
+.customize-section {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 64px 20px;
+}
+
+.customize-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.options-panel {
+    background: var(--t-card);
+    border: 1px solid rgba(26, 36, 31, 0.08);
+    border-radius: var(--t-radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(14, 26, 20, 0.05);
+}
+
+.cert-wrap {
+    position: sticky;
+    top: 96px;
+}
+
+.certificate {
+    border-radius: var(--t-radius);
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(14, 26, 20, 0.14);
+}
+
+/* بطاقات الاختيار */
+.choice-card {
+    border-radius: 14px !important;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.choice-card:has(input:checked) {
+    border-color: var(--t-gold) !important;
+    background: rgba(201, 162, 63, 0.08) !important;
+}
+
+/* مخطط الرقبة */
+.neck-guide {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fcfbf8 0%, #f3efe6 100%);
+    border: 1px solid rgba(201, 162, 63, 0.28);
+}
+
+.neck-guide path {
+    transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+.neck-guide path.active {
+    stroke: #c9a23f !important;
+    stroke-width: 4 !important;
+    filter: drop-shadow(0 0 4px rgba(201, 162, 63, 0.45));
+}
+
+/* زر الشات */
+#chat-toggle-btn {
+    border-radius: 999px !important;
+    box-shadow: 0 12px 28px rgba(14, 26, 20, 0.28) !important;
+}
+
+@media (max-width: 960px) {
+    .customize-grid {
+        grid-template-columns: 1fr;
+    }
+    .cert-wrap {
+        position: static;
+    }
+}
