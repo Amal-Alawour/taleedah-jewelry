@@ -1,378 +1,4 @@
 /* ==========================================
-   قسم تخصيص القطعة وشهادة الأصالة
-   ========================================== */
-.customize-section {
-    background: #f4f0eb;
-    padding: 60px 20px;
-}
-.customize-head {
-    max-width: 700px;
-    margin: 0 auto 35px;
-    text-align: center;
-}
-.customize-head h2 {
-    font-family: 'Amiri', serif;
-    color: #2c3e35;
-    font-size: 28px;
-    margin: 10px 0;
-}
-.customize-head p { color: #666; line-height: 1.8; }
-.customize-head .teaser-badge { color: #a67c52; border-color: #d4af37; }
-
-.customize-grid {
-    max-width: 1150px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(300px, 420px) 1fr;
-    gap: 30px;
-    align-items: start;
-}
-
-/* لوحة الخيارات */
-.options-panel {
-    background: #fff;
-    border-radius: 14px;
-    padding: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-.opt-group { margin-bottom: 24px; }
-.opt-group:last-child { margin-bottom: 0; }
-.opt-label {
-    display: block;
-    font-weight: 700;
-    color: #2c3e35;
-    margin-bottom: 10px;
-    font-size: 15px;
-}
-.options-panel select,
-.options-panel input[type="text"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-family: 'Tajawal', sans-serif;
-    font-size: 14px;
-    background: #fff;
-    color: #2c3e35;
-    outline: none;
-}
-.options-panel select:focus,
-.options-panel input[type="text"]:focus { border-color: #d4af37; }
-
-.choice-cards { display: flex; flex-direction: column; gap: 8px; }
-.choice-card {
-    display: grid;
-    grid-template-columns: 30px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 10px;
-    align-items: center;
-    border: 1px solid #e6e0d2;
-    border-radius: 10px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-.choice-card input { display: none; }
-.choice-card .swatch { grid-row: 1 / 3; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #ccc; }
-.swatch-silver { background: linear-gradient(135deg, #f5f5f5, #b9bcc0 50%, #e8e8e8); }
-.swatch-vermeil { background: linear-gradient(135deg, #f6e7b0, #d4af37 45%, #c0c4c8 100%); }
-.swatch-gold { background: linear-gradient(135deg, #f6e7b0, #d4af37 50%, #b8902a); }
-.choice-title { font-weight: 700; font-size: 14px; color: #2c3e35; }
-.choice-note { font-size: 12px; color: #888; }
-.choice-card:has(input:checked) { border-color: #d4af37; background: #fbf7ea; box-shadow: 0 0 0 1px #d4af37; }
-
-.length-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill input { display: none; }
-.pill span {
-    display: inline-block;
-    padding: 7px 14px;
-    border: 1px solid #d4af37;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    color: #2c3e35;
-    transition: 0.2s;
-}
-.pill small { font-weight: 400; font-size: 11px; }
-.pill input:checked + span { background: #2c3e35; color: #d4af37; border-color: #2c3e35; }
-.length-hint { font-size: 13px; color: #a67c52; margin: 10px 0 0; min-height: 20px; }
-.neck-guide { margin-top: 6px; background: #faf8f3; border-radius: 10px; padding: 6px; }
-.neck-guide path.active { stroke: #d4af37; stroke-width: 3; }
-.chain-disabled { opacity: 0.45; pointer-events: none; }
-
-.gift-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; cursor: pointer; }
-
-/* الشهادة */
-.cert-wrap { position: sticky; top: 20px; }
-.certificate {
-    background: #fffdf7;
-    background-image: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.08), transparent 60%);
-    border-radius: 6px;
-    padding: 14px;
-    box-shadow: 0 15px 40px rgba(14,26,20,0.15);
-    color: #2c3e35;
-    font-family: 'Tajawal', sans-serif;
-    direction: rtl;
-}
-.cert-border {
-    position: relative;
-    border: 2px solid #d4af37;
-    outline: 1px solid #d4af37;
-    outline-offset: -8px;
-    padding: 32px 34px 26px;
-    text-align: center;
-}
-.cert-corner { position: absolute; width: 18px; height: 18px; background: #0E1A14; transform: rotate(45deg); border: 2px solid #d4af37; }
-.cert-corner.tl { top: -11px; left: -11px; }
-.cert-corner.tr { top: -11px; right: -11px; }
-.cert-corner.bl { bottom: -11px; left: -11px; }
-.cert-corner.br { bottom: -11px; right: -11px; }
-.cert-brand { font-family: 'Amiri', serif; font-size: 22px; color: #0E1A14; font-weight: 700; }
-.cert-brand span { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; color: #a67c52; display: block; }
-.cert-title { font-family: 'Amiri', serif; font-size: 30px; color: #b8902a; margin-top: 10px; line-height: 1.3; }
-.cert-subtitle { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #777; }
-.cert-divider { position: relative; margin: 14px auto; width: 60%; border-top: 1px solid #d4af37; }
-.cert-divider span { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #fffdf7; color: #d4af37; padding: 0 8px; font-size: 13px; }
-.cert-presented { font-size: 13px; color: #777; margin: 6px 0; }
-.cert-name { font-family: 'Amiri', serif; font-size: 34px; color: #0E1A14; font-weight: 700; line-height: 1.3; min-height: 44px; word-break: break-word; }
-.cert-name-en { font-family: 'Montserrat', sans-serif; font-size: 14px; letter-spacing: 1px; color: #a67c52; min-height: 18px; direction: ltr; }
-.cert-gift { font-size: 13px; color: #555; margin-top: 6px; min-height: 4px; }
-.cert-table { width: 100%; border-collapse: collapse; margin: 18px 0 16px; font-size: 14px; }
-.cert-table th, .cert-table td { padding: 8px 6px; border-bottom: 1px dashed rgba(212,175,55,0.5); vertical-align: top; }
-.cert-table th { text-align: right; width: 34%; color: #a67c52; font-weight: 700; white-space: nowrap; }
-.cert-table th small { display: block; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 400; color: #999; letter-spacing: 1px; }
-.cert-table td { text-align: right; color: #2c3e35; }
-.cert-table td small { display: block; color: #888; font-size: 11px; direction: ltr; text-align: right; }
-.cert-footer { display: grid; grid-template-columns: 1.4fr auto auto; gap: 14px; align-items: center; text-align: right; }
-.cert-meta div { font-size: 12px; margin-bottom: 5px; }
-.cert-meta span { display: block; color: #999; font-size: 10px; }
-.cert-meta b { color: #2c3e35; font-weight: 700; }
-.cert-seal, .cert-qr { text-align: center; font-size: 10px; color: #a67c52; }
-.cert-seal span, .cert-qr span { display: block; margin-top: 4px; line-height: 1.4; }
-.qr-box {
-    width: 64px; height: 64px; margin: 0 auto;
-    background:
-        linear-gradient(90deg, #0E1A14 8px, transparent 8px) 0 0 / 16px 16px,
-        linear-gradient(#0E1A14 8px, transparent 8px) 4px 4px / 12px 12px,
-        #fff;
-    border: 4px solid #0E1A14;
-    outline: 2px solid #fff;
-}
-.cert-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
-.cert-actions .btn { border: none; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 14px; padding: 10px 20px; }
-.btn-outline { background: transparent !important; border: 1px solid #2c3e35 !important; color: #2c3e35 !important; }
-.cert-note { text-align: center; font-size: 12px; color: #888; margin-top: 12px; }
-
-/* ملخص الطلب في نموذج التسجيل */
-.order-summary {
-    background: #faf8f3;
-    border: 1px dashed #d4af37;
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 13px;
-    color: #2c3e35;
-    text-align: right;
-    line-height: 1.9;
-}
-.order-summary b { color: #a67c52; }
-.order-summary a { color: #a67c52; font-size: 12px; }
-
-/* النسخة الإنجليزية */
-html[dir="ltr"] body { direction: ltr; text-align: left; }
-html[dir="ltr"] .order-summary { text-align: left; }
-html[dir="ltr"] .certificate { direction: rtl; }
-
-/* الجوال */
-@media (max-width: 600px) {
-    header { flex-wrap: wrap; gap: 10px; padding: 15px; justify-content: center; text-align: center; }
-    header h1 { font-size: 20px; }
-    .header-right { flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .header-right nav { margin: 0 !important; }
-}
-@media (max-width: 860px) {
-    .customize-grid { grid-template-columns: 1fr; }
-    .cert-wrap { position: static; }
-    .cert-border { padding: 26px 16px 20px; }
-    .cert-title { font-size: 24px; }
-    .cert-name { font-size: 28px; }
-    .cert-footer { grid-template-columns: 1fr 1fr; }
-    .cert-meta { grid-column: 1 / -1; }
-}
-
-.qr-link { display: inline-block; line-height: 0; border: 3px solid #0E1A14; border-radius: 2px; }
-.qr-svg { display: block; }
-.modal-listen { display: block; margin: 0 auto 14px; width: fit-content; color: #D4AF37; border: 1px solid #D4AF37; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: bold; }
-.modal-listen:hover { background: rgba(212,175,55,0.12); }
-
-.piece-preview { margin: 14px 0 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(212,175,55,.35); background:#f7f1e3; }
-.piece-preview img { display:block; width:100%; aspect-ratio: 3/2; object-fit: cover; transition: opacity .3s; }
-.piece-preview figcaption { font-size: 12px; text-align:center; padding: 6px; color:#7a6a45; }
-
-/* ==========================================
-   زر ونافذة شات خدمة عملاء تليدة
-   ========================================== */
-#taleed-chat-widget {
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    z-index: 9999;
-    font-family: 'Tajawal', sans-serif;
-}
-
-#chat-toggle-btn {
-    background: #0E1A14;
-    color: #D4AF37;
-    border: 1px solid #D4AF37;
-    border-radius: 999px;
-    padding: 11px 18px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    box-shadow: 0 6px 18px rgba(14, 26, 20, 0.25);
-    transition: transform 0.2s, background-color 0.2s;
-}
-
-#chat-toggle-btn:hover {
-    background: #1b2822;
-    transform: translateY(-2px);
-}
-
-#chat-window {
-    width: 320px;
-    max-width: calc(100vw - 32px);
-    height: 410px;
-    max-height: calc(100vh - 100px);
-    background: #fffdf7;
-    border: 1px solid #d4af37;
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(14, 26, 20, 0.28);
-}
-
-#chat-window[hidden] {
-    display: none;
-}
-
-#chat-header {
-    background: #0E1A14;
-    color: #D4AF37;
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-#chat-close-btn {
-    background: none;
-    border: none;
-    color: #F4F1EA;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0 4px;
-}
-
-#chat-messages {
-    flex: 1;
-    padding: 12px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: #faf7f2;
-}
-
-.user-msg,
-.bot-msg {
-    padding: 9px 12px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    line-height: 1.55;
-    max-width: 85%;
-    word-break: break-word;
-}
-
-.user-msg {
-    background: #D4AF37;
-    color: #0E1A14;
-    align-self: flex-start;
-    font-weight: 500;
-}
-
-.bot-msg {
-    background: #efeae0;
-    color: #2c3e35;
-    align-self: flex-end;
-}
-
-.bot-msg.error {
-    background: #fce8e6;
-    color: #b3261e;
-}
-
-#chat-input-area {
-    display: flex;
-    border-top: 1px solid #e3dccd;
-    background: #fff;
-}
-
-#chat-input {
-    flex: 1;
-    border: none;
-    padding: 10px 12px;
-    font-size: 13.5px;
-    font-family: 'Tajawal', sans-serif;
-    color: #2c3e35;
-    outline: none;
-}
-
-#chat-send-btn {
-    background: #0E1A14;
-    color: #D4AF37;
-    border: none;
-    padding: 0 16px;
-    font-family: 'Tajawal', sans-serif;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-#chat-send-btn:hover {
-    background: #1b2822;
-}
-
-@media (max-width: 600px) {
-    #taleed-chat-widget {
-        bottom: 14px;
-        left: 14px;
-        right: 14px;
-        display: flex;
-        justify-content: flex-start;
-    }
-    #chat-window {
-        width: 100%;
-    }
-}
-
-/* طباعة الشهادة فقط */
-@media print {
-    @page { size: A4 portrait; margin: 12mm; }
-    body > *:not(#customize) { display: none !important; }
-    #taleed-chat-widget { display: none !important; }
-    .customize-section { padding: 0; background: none; }
-    .customize-head, .options-panel, .cert-actions, .cert-note { display: none !important; }
-    .customize-grid { display: block; max-width: none; }
-    .cert-wrap { position: static; }
-    .certificate { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .cert-footer { grid-template-columns: 1.4fr auto auto; }
-    .cert-meta { grid-column: auto; }
-}
-/* ==========================================
    تليدة — لمسة مودرن وتحريرية (Modern Editorial)
    ========================================== */
 :root {
@@ -406,6 +32,36 @@ header {
     -webkit-backdrop-filter: blur(12px);
     background: rgba(14, 26, 20, 0.92) !important;
     border-bottom: 1px solid var(--t-gold-soft);
+}
+
+/* أزرار التصفية السريعة */
+.showcase-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 28px;
+    padding: 0 20px;
+}
+
+.filter-btn {
+    background: #ffffff;
+    color: #1a241f;
+    border: 1px solid rgba(201, 162, 63, 0.45);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #0e1a14;
+    color: #d4af37;
+    border-color: #d4af37;
 }
 
 /* بطاقات المعرض */
@@ -532,10 +188,122 @@ header {
     filter: drop-shadow(0 0 4px rgba(201, 162, 63, 0.45));
 }
 
-/* زر الشات */
+/* حالة تعطيل السلسلة للقطع بدون سلسلة */
+.chain-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* شات تليدة بالهوية الداكنة والذهبية */
+#taleed-chat-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 950;
+}
+
 #chat-toggle-btn {
+    background: #0e1a14 !important;
+    color: #d4af37 !important;
+    border: 1px solid #d4af37 !important;
     border-radius: 999px !important;
+    padding: 12px 20px !important;
+    font-family: 'Tajawal', sans-serif !important;
+    font-weight: 700 !important;
+    cursor: pointer;
     box-shadow: 0 12px 28px rgba(14, 26, 20, 0.28) !important;
+}
+
+#chat-window {
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    background: #0e1a14 !important;
+    color: #f4f1ea !important;
+    border: 1px solid #d4af37 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35) !important;
+}
+
+#chat-header {
+    background: #16261e !important;
+    color: #d4af37 !important;
+    border-bottom: 1px solid rgba(212, 175, 63, 0.35) !important;
+    padding: 12px 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+}
+
+#chat-close-btn {
+    background: transparent;
+    color: #d4af37;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#chat-messages {
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+#chat-messages .bot-msg {
+    background: rgba(212, 175, 63, 0.12) !important;
+    color: #f4f1ea !important;
+    border: 1px solid rgba(212, 175, 63, 0.25);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#chat-messages .user-msg {
+    background: #d4af37 !important;
+    color: #0e1a14 !important;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#chat-messages .error {
+    border-color: #e06c75 !important;
+    color: #ffd6d6 !important;
+}
+
+#chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: #122019 !important;
+    border-top: 1px solid rgba(212, 175, 63, 0.25);
+}
+
+#chat-input {
+    flex: 1;
+    background: #0e1a14 !important;
+    color: #f4f1ea !important;
+    border: 1px solid rgba(212, 175, 63, 0.4) !important;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: 'Tajawal', sans-serif;
+}
+
+#chat-send-btn {
+    background: #d4af37 !important;
+    color: #0e1a14 !important;
+    border: none !important;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 @media (max-width: 960px) {
