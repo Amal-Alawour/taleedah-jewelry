@@ -52,6 +52,12 @@ const TALEEDAH_METALS = {
     'plated':      { ar: 'مطلية بتشطيب ذهبي', en: 'Gold-Plated Finish' }
 };
 
+const TALEEDAH_CHAIN_TYPES = {
+    'silver-chain':      { ar: 'سلسلة فضية', en: 'Silver Chain' },
+    'gold-plated-chain': { ar: 'سلسلة مطلية ذهبية', en: 'Gold-Plated Chain' },
+    'pearl-strand':      { ar: 'سلسلة لؤلؤ', en: 'Pearl Strand' }
+};
+
 const CHAIN_HINTS = {
     '40':   { ar: 'قصيرة، تستقر عند قاعدة الرقبة (تشوكر خفيف)', en: 'Short, sits at the base of the neck' },
     '45':   { ar: 'الطول الأكثر طلباً، تستقر فوق عظمة الترقوة', en: 'Most popular, rests at the collarbone' },
@@ -61,7 +67,6 @@ const CHAIN_HINTS = {
     'none': { ar: 'بدون سلسلة', en: 'Without chain' }
 };
 
-// رقم تسلسلي تجريبي ثابت لكل زيارة
 const certSerial = 'TLD-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
 
 function certLang() {
@@ -91,16 +96,16 @@ function updateNeckGuide(selectedLength, lang = certLang()) {
     lengths.forEach(len => {
         const path = document.getElementById('g' + len);
         if (!path) return;
-        const isSelected = String(len) === String(selectedLength);
-        path.classList.toggle('active', isSelected);
+        const isSelected = selectedLength && String(len) === String(selectedLength);
+        path.classList.toggle('active', Boolean(isSelected));
         path.style.stroke = isSelected ? '#D4AF37' : '#e3dccd';
-        path.style.strokeWidth = isSelected ? '3.8' : '2';
+        path.style.strokeWidth = isSelected ? '4' : '2';
         path.setAttribute('stroke', isSelected ? '#D4AF37' : '#e3dccd');
-        path.setAttribute('stroke-width', isSelected ? '3.8' : '2');
+        path.setAttribute('stroke-width', isSelected ? '4' : '2');
     });
 
     const hintEl = document.getElementById('lengthHint');
-    if (hintEl) {
+    if (hintEl && selectedLength) {
         hintEl.textContent = CHAIN_HINTS[selectedLength]?.[lang] || '';
     }
 }
@@ -109,9 +114,7 @@ function updatePiecePreview(productKey, metalKey, lang) {
     const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
     const isSilver = metalKey === 'silver';
     const img = document.getElementById('piecePreviewImg');
-    if (img) {
-        img.src = isSilver ? p.imgSilver : p.imgGold;
-    }
+    if (img) img.src = isSilver ? p.imgSilver : p.imgGold;
 
     const cap = document.getElementById('piecePreviewCap');
     if (cap) {
@@ -122,97 +125,97 @@ function updatePiecePreview(productKey, metalKey, lang) {
 }
 
 function updateCertificate() {
-    const lang = certLang();
-    const productSelect = document.getElementById('productSelect');
-    const productKey = (productSelect && TALEEDAH_PRODUCTS[productSelect.value]) ? productSelect.value : 'jed';
-    const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
+    try {
+        const lang = certLang();
+        const productSelect = document.getElementById('productSelect');
+        const productKey = (productSelect && TALEEDAH_PRODUCTS[productSelect.value]) ? productSelect.value : 'jed';
+        const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
 
-    const metalKey = getChecked('metal', 'plated');
-    const metal = TALEEDAH_METALS[metalKey] || TALEEDAH_METALS.plated;
-    const chain = getChecked('chain', '45');
-    const charmCount = getChecked('charmCount', '1');
+        const metalKey = getChecked('metal', 'plated');
+        const metal = TALEEDAH_METALS[metalKey] || TALEEDAH_METALS.plated;
+        const chain = getChecked('chain', '45');
+        const chainTypeKey = getChecked('chainType', 'silver-chain');
+        const chainType = TALEEDAH_CHAIN_TYPES[chainTypeKey] || TALEEDAH_CHAIN_TYPES['silver-chain'];
+        const charmCount = getChecked('charmCount', '1');
 
-    const nameAr = (document.getElementById('certNameAr')?.value || '').trim();
-    const nameEn = (document.getElementById('certNameEn')?.value || '').trim();
-    const isGift = !!document.getElementById('isGift')?.checked;
-    const giftInput = document.getElementById('giftFrom');
-    if (giftInput) {
-        giftInput.style.display = isGift ? 'block' : 'none';
+        const nameAr = (document.getElementById('certNameAr')?.value || '').trim();
+        const nameEn = (document.getElementById('certNameEn')?.value || '').trim();
+        const isGift = !!document.getElementById('isGift')?.checked;
+        const giftInput = document.getElementById('giftFrom');
+        if (giftInput) giftInput.style.display = isGift ? 'block' : 'none';
+        const giftFrom = (giftInput?.value || '').trim();
+
+        const cName = document.getElementById('cName');
+        const cNameEn = document.getElementById('cNameEn');
+        const cGift = document.getElementById('cGift');
+        const cVoiceFor = document.getElementById('cVoiceFor');
+
+        if (cName) cName.textContent = nameAr || (nameEn ? '' : 'اسم العميلة');
+        if (cNameEn) cNameEn.textContent = nameEn || (nameAr ? '' : 'Customer Name');
+        if (cGift) {
+            cGift.textContent = isGift
+                ? (giftFrom ? `هدية من ${giftFrom}` : 'هدية بكل حب · A gift with love')
+                : '';
+        }
+        if (cVoiceFor) {
+            cVoiceFor.textContent = nameAr ? `رسالة خاصة باسم ${nameAr}` : 'رسالة خاصة باسمكِ';
+        }
+
+        setHtml('cPiece', `${p.ar} — ${p.code}<small>${p.en}</small>`);
+        setHtml('cMetal', `${metal.ar}<small>${metal.en}</small>`);
+        setHtml('cStones', `${p.stonesAr}<small>${p.stonesEn}</small>`);
+        setHtml('cInspo', `${p.inspoAr}<small>${p.inspoEn}</small>`);
+
+        const chainGroup = document.getElementById('chainGroup');
+        const chainRow = document.getElementById('cChainRow');
+        const charmsRow = document.getElementById('cCharmsRow');
+
+        if (p.chain) {
+            chainGroup?.classList.remove('chain-disabled');
+            if (chainRow) chainRow.style.display = '';
+            const chainPart = chain === 'none' ? 'بدون سلسلة' : `${chain} سم`;
+            const chainPartEn = chain === 'none' ? 'Without chain' : `${chain} cm`;
+            setHtml('cChain', `${chainPart} · ${chainType.ar}<small>${chainPartEn} · ${chainType.en}</small>`);
+
+            if (charmsRow) charmsRow.style.display = '';
+            setHtml('cCharms', `${charmCount} <small>${charmCount} charm(s)</small>`);
+
+            updateNeckGuide(chain === 'none' ? null : chain, lang);
+        } else {
+            chainGroup?.classList.add('chain-disabled');
+            if (chainRow) chainRow.style.display = 'none';
+            if (charmsRow) charmsRow.style.display = 'none';
+            updateNeckGuide(null, lang);
+            const hintEl = document.getElementById('lengthHint');
+            if (hintEl) hintEl.textContent = lang === 'en' ? 'Not applicable.' : 'لا ينطبق.';
+        }
+
+        const cSerial = document.getElementById('cSerial');
+        const cDate = document.getElementById('cDate');
+        if (cSerial && !cSerial.textContent) cSerial.textContent = certSerial;
+        if (cDate) {
+            cDate.dir = lang === 'en' ? 'ltr' : 'rtl';
+            cDate.textContent = new Date().toLocaleDateString(
+                lang === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn',
+                { year: 'numeric', month: 'long', day: 'numeric' }
+            );
+        }
+
+        updatePiecePreview(productKey, metalKey, lang);
+        updateOrderSummary(p, metal, chain, chainType, charmCount, nameAr || nameEn);
+    } catch (e) {
+        console.error('updateCertificate error:', e);
     }
-    const giftFrom = (giftInput?.value || '').trim();
-
-    // الأسماء والهدية
-    const cName = document.getElementById('cName');
-    const cNameEn = document.getElementById('cNameEn');
-    const cGift = document.getElementById('cGift');
-    const cVoiceFor = document.getElementById('cVoiceFor');
-
-    if (cName) cName.textContent = nameAr || (nameEn ? '' : 'اسم العميلة');
-    if (cNameEn) cNameEn.textContent = nameEn || (nameAr ? '' : 'Customer Name');
-    if (cGift) {
-        cGift.textContent = isGift
-            ? (giftFrom ? `هدية من ${giftFrom}` : 'هدية بكل حب · A gift with love')
-            : '';
-    }
-    if (cVoiceFor) {
-        cVoiceFor.textContent = nameAr ? `رسالة خاصة باسم ${nameAr}` : 'رسالة خاصة باسمكِ';
-    }
-
-    // تفاصيل الشهادة (ثنائية اللغة)
-    setHtml('cPiece', `${p.ar} — ${p.code}<small>${p.en}</small>`);
-    setHtml('cMetal', `${metal.ar}<small>${metal.en}</small>`);
-    setHtml('cStones', `${p.stonesAr}<small>${p.stonesEn}</small>`);
-    setHtml('cInspo', `${p.inspoAr}<small>${p.inspoEn}</small>`);
-
-    // السلسلة، عدد التعليقات، ودليل الرقبة
-    const chainGroup = document.getElementById('chainGroup');
-    const chainRow = document.getElementById('cChainRow');
-    const charmsRow = document.getElementById('cCharmsRow');
-
-    if (p.chain) {
-        chainGroup?.classList.remove('chain-disabled');
-        if (chainRow) chainRow.style.display = '';
-        setHtml('cChain', chain === 'none'
-            ? 'بدون سلسلة<small>Without chain</small>'
-            : `${chain} سم<small>${chain} cm</small>`);
-
-        if (charmsRow) charmsRow.style.display = '';
-        setHtml('cCharms', `${charmCount} <small>${charmCount} charm(s)</small>`);
-
-        updateNeckGuide(chain, lang);
-    } else {
-        chainGroup?.classList.add('chain-disabled');
-        if (chainRow) chainRow.style.display = 'none';
-        if (charmsRow) charmsRow.style.display = 'none';
-        updateNeckGuide(null, lang);
-        const hintEl = document.getElementById('lengthHint');
-        if (hintEl) hintEl.textContent = lang === 'en' ? 'Not applicable.' : 'لا ينطبق.';
-    }
-
-    // الرقم التسلسلي والتاريخ
-    const cSerial = document.getElementById('cSerial');
-    const cDate = document.getElementById('cDate');
-    if (cSerial && !cSerial.textContent) cSerial.textContent = certSerial;
-    if (cDate) {
-        cDate.dir = lang === 'en' ? 'ltr' : 'rtl';
-        cDate.textContent = new Date().toLocaleDateString(
-            lang === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn',
-            { year: 'numeric', month: 'long', day: 'numeric' }
-        );
-    }
-
-    updatePiecePreview(productKey, metalKey, lang);
-    updateOrderSummary(p, metal, chain, charmCount, nameAr || nameEn);
 }
 
-function updateOrderSummary(p, metal, chain, charmCount, certName) {
+function updateOrderSummary(p, metal, chain, chainType, charmCount, certName) {
     const box = document.getElementById('orderSummary');
     if (!box) return;
 
     const en = certLang() === 'en';
     const chainText = chain === 'none' ? (en ? 'Without chain' : 'بدون سلسلة') : `${chain} ${en ? 'cm' : 'سم'}`;
     const chainLine = p.chain
-        ? `<br><b>${en ? 'Chain' : 'السلسلة'}:</b> ${chainText} · <b>${en ? 'Charms' : 'التعليقات'}:</b> ${charmCount}`
+        ? `<br><b>${en ? 'Chain' : 'السلسلة'}:</b> ${chainText} (${en ? chainType.en : chainType.ar}) · <b>${en ? 'Charms' : 'التعليقات'}:</b> ${charmCount}`
         : '';
     const nameLine = certName ? `<br><b>${en ? 'Certificate name' : 'الاسم على الشهادة'}:</b> ${escapeHtml(certName)}` : '';
 
@@ -221,9 +224,7 @@ function updateOrderSummary(p, metal, chain, charmCount, certName) {
         <br><a href="#customize">${en ? 'Edit selection' : 'تعديل الاختيار'}</a>`;
 
     const nameInput = document.getElementById('nameInput');
-    if (nameInput && certName && !nameInput.dataset.touched) {
-        nameInput.value = certName;
-    }
+    if (nameInput && certName && !nameInput.dataset.touched) nameInput.value = certName;
 }
 
 function selectProduct(key) {
@@ -239,12 +240,14 @@ function getCustomizationData() {
     const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
     const metalKey = getChecked('metal', 'plated');
     const chain = getChecked('chain', '45');
+    const chainTypeKey = getChecked('chainType', 'silver-chain');
     const charmCount = getChecked('charmCount', '1');
 
     return {
         piece: `${p.ar} (${p.code})`,
         finish: TALEEDAH_METALS[metalKey]?.ar || 'مطلية بتشطيب ذهبي',
         chain: p.chain ? (chain === 'none' ? 'بدون سلسلة' : `${chain} سم`) : 'لا ينطبق',
+        chainType: p.chain ? (TALEEDAH_CHAIN_TYPES[chainTypeKey]?.ar || 'سلسلة فضية') : 'لا ينطبق',
         charmCount: p.chain ? charmCount : 'لا ينطبق',
         certificateNameAr: (document.getElementById('certNameAr')?.value || '').trim(),
         certificateNameEn: (document.getElementById('certNameEn')?.value || '').trim(),
@@ -264,26 +267,19 @@ async function sendTaleedMessage(userMessage) {
         body: JSON.stringify({ message: userMessage })
     });
 
-    if (!response.ok) {
-        throw new Error('تعذر الاتصال بالمساعد حالياً');
-    }
-
+    if (!response.ok) throw new Error('تعذر الاتصال بالمساعد حالياً');
     const data = await response.json();
     return data.reply;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     const nameInput = document.getElementById('nameInput');
-    if (nameInput) {
-        nameInput.addEventListener('input', () => { nameInput.dataset.touched = '1'; });
-    }
+    if (nameInput) nameInput.addEventListener('input', () => { nameInput.dataset.touched = '1'; });
 
-    document.querySelectorAll('input[name="metal"], input[name="chain"], input[name="charmCount"], input[name="chainType"], #productSelect, #certNameAr, #certNameEn, #isGift, #giftFrom')
+    document.querySelectorAll('input[name="metal"], input[name="chain"], input[name="chainType"], input[name="charmCount"], #productSelect, #certNameAr, #certNameEn, #isGift, #giftFrom')
         .forEach(el => {
             el.addEventListener('change', updateCertificate);
-            if (el.tagName === 'INPUT' && el.type === 'text') {
-                el.addEventListener('input', updateCertificate);
-            }
+            if (el.tagName === 'INPUT' && el.type === 'text') el.addEventListener('input', updateCertificate);
         });
 
     const langSelect = document.getElementById('langSelect');
@@ -302,7 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // فتح وإغلاق نافذة الشات
     const chatToggle = document.getElementById('chat-toggle-btn');
     const chatClose = document.getElementById('chat-close-btn');
     const chatWindow = document.getElementById('chat-window');
@@ -318,7 +313,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // إرسال رسائل الشات (زر الإرسال + Enter)
     const sendBtn = document.getElementById('chat-send-btn');
     const input = document.getElementById('chat-input');
     const messagesBox = document.getElementById('chat-messages');
