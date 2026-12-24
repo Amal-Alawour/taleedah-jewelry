@@ -178,7 +178,12 @@
     <section id="products">
         <h2 style="text-align: center; color: #2c3e35;" data-ar="معرض مجوهرات تليدة وإصدار أثر جدة" data-en="Taleedah Jewelry Showcase & Jeddah Legacy Edition">معرض مجوهرات تليدة وإصدار أثر جدة</h2>
         <p style="text-align: center; margin-bottom: 40px; color: #4a4a4a;" data-ar="تصاميم مبسطة بلمسات أحجار مختارة" data-en="Simplified designs with selected stone accents">تصاميم مبسطة بلمسات أحجار مختارة</p>
-
+        
+        <div class="showcase-filters" role="group" aria-label="تصفية المجموعات">
+    <button type="button" class="filter-btn active" data-filter="all" onclick="filterShowcase('all', this)">الكل</button>
+    <button type="button" class="filter-btn" data-filter="jeddah" onclick="filterShowcase('jeddah', this)">أثر جدة</button>
+    <button type="button" class="filter-btn" data-filter="charms" onclick="filterShowcase('charms', this)">تعليقات ساعات أبل</button>
+</div>
         <div class="product-showcase">
             <!-- 1. نواة جدة -->
             <div class="product-item">
