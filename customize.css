@@ -314,3 +314,72 @@ header {
         position: static;
     }
 }
+/* ==========================================
+   إصلاح التداخل النهائي لأسفل الصفحة (RTL آمن)
+   ========================================== */
+#customize,
+.customize-section,
+.customize-grid,
+.options-panel,
+.cert-wrap,
+.certificate,
+.cert-table,
+#orderSummary {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.customize-grid > *,
+.options-panel > *,
+.cert-wrap > * {
+    min-width: 0;
+}
+
+.cert-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.cert-table th,
+.cert-table td {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+.cert-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#orderSummary {
+    clear: both;
+    position: relative;
+    z-index: 1;
+    padding: 16px 20px;
+    margin: 24px auto 90px;
+    max-width: 820px;
+    line-height: 1.8;
+}
+
+/* منع تغطية الشات للنصوص السفلية في الجوال */
+@media (max-width: 960px) {
+    .cert-wrap {
+        position: static !important;
+        top: auto !important;
+    }
+    #taleed-chat-widget {
+        bottom: 14px;
+        left: 14px;
+    }
+    #chat-window {
+        position: fixed;
+        bottom: 70px;
+        left: 14px;
+        z-index: 1100;
+    }
+}
