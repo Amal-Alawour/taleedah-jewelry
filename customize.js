@@ -47,14 +47,13 @@ const TALEEDAH_PRODUCTS = {
 };
 
 const TALEEDAH_METALS = {
-    'silver':      { ar: 'فضة استرلينية (تشطيب فضي)', en: 'Sterling Silver Finish' },
-    'silver-gold': { ar: 'فضة بتشطيب ذهبي', en: 'Silver, Gold Finish' },
-    'plated':      { ar: 'مطلية بتشطيب ذهبي', en: 'Gold-Plated Finish' }
+    'silver':      { ar: 'فضة إسترليني', en: 'Sterling Silver' },
+    'silver-gold': { ar: 'فضة مطلية بالذهب', en: 'Gold-Plated Silver' }
 };
 
 const TALEEDAH_CHAIN_TYPES = {
-    'silver-chain':      { ar: 'سلسلة فضية', en: 'Silver Chain' },
-    'gold-plated-chain': { ar: 'سلسلة مطلية ذهبية', en: 'Gold-Plated Chain' },
+    'silver-chain':      { ar: 'سلسلة فضة إسترليني', en: 'Sterling Silver Chain' },
+    'gold-plated-chain': { ar: 'سلسلة فضة مطلية بالذهب', en: 'Gold-Plated Silver Chain' },
     'pearl-strand':      { ar: 'سلسلة لؤلؤ', en: 'Pearl Strand' }
 };
 
@@ -96,8 +95,8 @@ function updateNeckGuide(selectedLength, lang = certLang()) {
     lengths.forEach(len => {
         const path = document.getElementById('g' + len);
         if (!path) return;
-        const isSelected = selectedLength && String(len) === String(selectedLength);
-        path.classList.toggle('active', Boolean(isSelected));
+        const isSelected = Boolean(selectedLength) && String(len) === String(selectedLength);
+        path.classList.toggle('active', isSelected);
         path.style.stroke = isSelected ? '#D4AF37' : '#e3dccd';
         path.style.strokeWidth = isSelected ? '4' : '2';
         path.setAttribute('stroke', isSelected ? '#D4AF37' : '#e3dccd');
@@ -119,8 +118,8 @@ function updatePiecePreview(productKey, metalKey, lang) {
     const cap = document.getElementById('piecePreviewCap');
     if (cap) {
         cap.textContent = isSilver
-            ? (lang === 'en' ? 'Shown in silver finish' : 'معروضة بالتشطيب الفضي')
-            : (lang === 'en' ? 'Shown in gold-plated finish' : 'معروضة بالتشطيب الذهبي المطلي');
+            ? (lang === 'en' ? 'Shown in sterling silver' : 'معروضة بفضة إسترليني')
+            : (lang === 'en' ? 'Shown in gold-plated silver' : 'معروضة بفضة مطلية بالذهب');
     }
 }
 
@@ -131,8 +130,8 @@ function updateCertificate() {
         const productKey = (productSelect && TALEEDAH_PRODUCTS[productSelect.value]) ? productSelect.value : 'jed';
         const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
 
-        const metalKey = getChecked('metal', 'plated');
-        const metal = TALEEDAH_METALS[metalKey] || TALEEDAH_METALS.plated;
+        const metalKey = getChecked('metal', 'silver');
+        const metal = TALEEDAH_METALS[metalKey] || TALEEDAH_METALS.silver;
         const chain = getChecked('chain', '45');
         const chainTypeKey = getChecked('chainType', 'silver-chain');
         const chainType = TALEEDAH_CHAIN_TYPES[chainTypeKey] || TALEEDAH_CHAIN_TYPES['silver-chain'];
@@ -220,7 +219,7 @@ function updateOrderSummary(p, metal, chain, chainType, charmCount, certName) {
     const nameLine = certName ? `<br><b>${en ? 'Certificate name' : 'الاسم على الشهادة'}:</b> ${escapeHtml(certName)}` : '';
 
     box.innerHTML = `<b>${en ? 'Your selection' : 'اختياركِ'}:</b> ${en ? p.en : p.ar} (${p.code})
-        <br><b>${en ? 'Finish' : 'التشطيب'}:</b> ${en ? metal.en : metal.ar}${chainLine}${nameLine}
+        <br><b>${en ? 'Metal' : 'المعدن'}:</b> ${en ? metal.en : metal.ar}${chainLine}${nameLine}
         <br><a href="#customize">${en ? 'Edit selection' : 'تعديل الاختيار'}</a>`;
 
     const nameInput = document.getElementById('nameInput');
@@ -238,16 +237,16 @@ function selectProduct(key) {
 function getCustomizationData() {
     const productKey = document.getElementById('productSelect')?.value || 'jed';
     const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
-    const metalKey = getChecked('metal', 'plated');
+    const metalKey = getChecked('metal', 'silver');
     const chain = getChecked('chain', '45');
     const chainTypeKey = getChecked('chainType', 'silver-chain');
     const charmCount = getChecked('charmCount', '1');
 
     return {
         piece: `${p.ar} (${p.code})`,
-        finish: TALEEDAH_METALS[metalKey]?.ar || 'مطلية بتشطيب ذهبي',
+        metal: TALEEDAH_METALS[metalKey]?.ar || 'فضة إسترليني',
         chain: p.chain ? (chain === 'none' ? 'بدون سلسلة' : `${chain} سم`) : 'لا ينطبق',
-        chainType: p.chain ? (TALEEDAH_CHAIN_TYPES[chainTypeKey]?.ar || 'سلسلة فضية') : 'لا ينطبق',
+        chainType: p.chain ? (TALEEDAH_CHAIN_TYPES[chainTypeKey]?.ar || 'سلسلة فضة إسترليني') : 'لا ينطبق',
         charmCount: p.chain ? charmCount : 'لا ينطبق',
         certificateNameAr: (document.getElementById('certNameAr')?.value || '').trim(),
         certificateNameEn: (document.getElementById('certNameEn')?.value || '').trim(),
