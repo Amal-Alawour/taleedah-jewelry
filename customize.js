@@ -234,6 +234,19 @@ function selectProduct(key) {
     }
 }
 
+function filterShowcase(category, btnEl) {
+    const cards = document.querySelectorAll('#products .product-item');
+    cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category') || 'heritage';
+        const show = category === 'all' || cardCat === category;
+        card.style.display = show ? '' : 'none';
+    });
+
+    document.querySelectorAll('.showcase-filters .filter-btn').forEach(b => {
+        b.classList.toggle('active', b === btnEl);
+    });
+}
+
 function getCustomizationData() {
     const productKey = document.getElementById('productSelect')?.value || 'jed';
     const p = TALEEDAH_PRODUCTS[productKey] || TALEEDAH_PRODUCTS.jed;
