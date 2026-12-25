@@ -581,7 +581,7 @@
             document.getElementById('storyModal').style.display = 'flex';
         }
     </script>
-        <script src="script.js?v=3"></script>
+            <script src="script.js?v=3"></script>
     <script>
 (function () {
     /* مقاس السلسلة */
@@ -597,14 +597,16 @@
     showChainLength();
 
     /* صور المعاينة: [الفضي ، الذهبي] */
+    const jeddah   = ['images/jeddah-date-pit-silver.jpg', 'images/jeddah-date-pit.jpg'];
+    const heritage = ['images/taleedah-heritage-silver.jpg', 'images/taleedah-heritage.jpg'];
     const images = {
-        'jed':          ['images/jeddah-date-pit-silver.jpg', 'images/jeddah-date-pit-gold.jpg'],
-        'natural':      ['images/natural-silver.jpg',  'images/natural-gold.jpg'],
-        'rawashin':     ['images/rawashin-silver.jpg', 'images/rawashin-gold.jpg'],
-        'khawlani':     ['images/khawlani-silver.jpg', 'images/khawlani-gold.jpg'],
-        'dateseed':     ['images/dateseed-silver.jpg', 'images/dateseed-gold.jpg'],
-        'sidr':         ['images/sidr-silver.jpg',     'images/sidr-gold.jpg'],
-        'watch-charms': ['images/watch-silver.jpg',    'images/watch-gold.jpg']
+        'jed':          jeddah,
+        'natural':      [null, 'images/الجوهر الطبيعي.jpeg'],
+        'rawashin':     [null, null],
+        'khawlani':     heritage,
+        'dateseed':     heritage,
+        'sidr':         heritage,
+        'watch-charms': ['images/ساعات.jpeg', 'images/ساعات.jpeg']
     };
     const select = document.getElementById('productSelect');
     const preview = document.getElementById('piecePreviewImg');
@@ -612,16 +614,14 @@
 
     function updatePreview() {
         const metal = document.querySelector('input[name="metal"]:checked').value;
-        const src = images[select.value][metal === 'silver' ? 0 : 1];
-        preview.onload = function () {
-            preview.style.visibility = 'visible';
-            caption.textContent = 'معاينة حسب المعدن المختار';
-        };
-        preview.onerror = function () {
-            preview.style.visibility = 'hidden';
-            caption.textContent = 'صورة هذا الخيار غير متوفرة: ' + src;
-        };
-        preview.src = src;
+        const pair = images[select.value];
+        const wanted = pair[metal === 'silver' ? 0 : 1];
+        const src = wanted || pair[1];
+        preview.style.display = src ? 'block' : 'none';
+        if (src) preview.src = src;
+        caption.textContent = wanted ? 'معاينة حسب المعدن المختار'
+            : src ? 'صورة هذا اللون غير متوفرة حالياً، المعروض بالذهبي'
+            : 'صورة هذه القطعة غير متوفرة حالياً';
     }
     select.addEventListener('change', updatePreview);
     document.querySelectorAll('input[name="metal"]').forEach(function (radio) {
@@ -635,13 +635,13 @@
     /* أزرار فضي / ذهبي في المعرض */
     document.querySelectorAll('.product-item').forEach(function (card) {
         const img = card.querySelector('.product-visual img');
-        const silver = img.getAttribute('src');
-        const gold = silver.replace(/(\.\w+)$/, '-gold$1');
+        const gold = img.getAttribute('src');
+        const silver = gold.replace(/(\.\w+)$/, '-silver$1');
         const test = new Image();
         test.onload = function () {
             const bar = document.createElement('div');
             bar.style.cssText = 'display:flex; gap:8px; justify-content:center; padding-top:10px;';
-            [['فضي', silver], ['ذهبي', gold]].forEach(function (option) {
+            [['ذهبي', gold], ['فضي', silver]].forEach(function (option) {
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'filter-btn';
@@ -657,7 +657,7 @@
             bar.firstChild.classList.add('active');
             card.querySelector('.product-info').before(bar);
         };
-        test.src = gold;
+        test.src = silver;
     });
 })();
     </script>
