@@ -346,11 +346,13 @@
                     <label class="opt-label" for="productSelect">١. القطعة</label>
                     <select id="productSelect" onchange="updateCertificate()">
                         <optgroup label="أثر جدة" data-ar-label="أثر جدة" data-en-label="Jeddah Legacy">
-                            <option value="jed">قلادة نواة جدة — JED-001</option>
+                            <option value="jed">قلادة نواة جدة — JED-001</option> 
+                            <option value="jed-wide">نواة جدة — بالعرض</option>
+                            <option value="jed-pearl">نواة جدة — سلسلة لؤلؤ</option>
                         </optgroup>
                         <optgroup label="الجوهر الطبيعي" data-ar-label="الجوهر الطبيعي" data-en-label="Natural Core">
                             <option value="natural">قلادة الجوهر الطبيعي — JED-N01</option>
-                            <option value="rawashin">قلادة الرواشين المتحركة — JED-R01</option>
+                            
                         </optgroup>
                         <optgroup label="تليدة العريقة" data-ar-label="تليدة العريقة" data-en-label="Taleedah Heritage">
                             <option value="khawlani">قلادة البن الخولاني — JED-K01</option>
@@ -602,7 +604,8 @@
     const images = {
         'jed':          jeddah,
         'natural':      [null, 'images/الجوهر الطبيعي.jpeg'],
-        'rawashin':     [null, null],
+        'jed-wide':     ['images/نواة جدة بالعرض.jpeg', 'images/نواة جدة بالعرض.jpeg'],
+        'jed-pearl':    [null, 'images/نواة جدة لولو.jpeg'],
         'khawlani':     heritage,
         'dateseed':     heritage,
         'sidr':         heritage,
