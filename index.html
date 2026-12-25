@@ -582,5 +582,19 @@
         }
     </script>
     <script src="script.js?v=3"></script>
+    <script>
+(function () {
+    function showChainLength() {
+        const picked = document.querySelector('input[name="chain"]:checked');
+        document.querySelectorAll('.neck-guide path[id^="g"]').forEach(function (path) {
+            path.classList.toggle('active', !!picked && path.id === 'g' + picked.value);
+        });
+    }
+    document.querySelectorAll('input[name="chain"]').forEach(function (input) {
+        input.addEventListener('change', showChainLength);
+    });
+    showChainLength();
+})();
+</script>
 </body>
 </html>
