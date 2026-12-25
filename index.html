@@ -622,6 +622,11 @@
         const src = wanted || pair[1];
         preview.style.display = src ? 'block' : 'none';
         if (src) preview.src = src;
+        const crop = { sidr: '10% center', dateseed: '50% center', khawlani: '90% center' }[select.value];
+preview.style.width = crop ? '210px' : '';
+preview.style.aspectRatio = crop ? '1 / 2' : '';
+preview.style.objectFit = crop ? 'cover' : '';
+preview.style.objectPosition = crop || '';
         caption.textContent = wanted ? 'معاينة حسب المعدن المختار'
             : src ? 'صورة هذا اللون غير متوفرة حالياً، المعروض بالذهبي'
             : 'صورة هذه القطعة غير متوفرة حالياً';
