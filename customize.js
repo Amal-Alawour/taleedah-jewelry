@@ -139,10 +139,13 @@ function updateCertificate() {
 
         const nameAr = (document.getElementById('certNameAr')?.value || '').trim();
         const nameEn = (document.getElementById('certNameEn')?.value || '').trim();
-        const isGift = !!document.getElementById('isGift')?.checked;
+        const isGift = Boolean(document.getElementById('isGift')?.checked);
         const giftInput = document.getElementById('giftFrom');
-        if (giftInput) giftInput.style.display = isGift ? 'block' : 'none';
-        const giftFrom = (giftInput?.value || '').trim();
+        if (giftInput) {
+            giftInput.style.display = isGift ? 'block' : 'none';
+            if (!isGift) giftInput.value = '';
+        }
+        const giftFrom = isGift ? (giftInput?.value || '').trim() : '';
 
         const cName = document.getElementById('cName');
         const cNameEn = document.getElementById('cNameEn');
@@ -160,10 +163,10 @@ function updateCertificate() {
             cVoiceFor.textContent = nameAr ? `رسالة خاصة باسم ${nameAr}` : 'رسالة خاصة باسمكِ';
         }
 
-        setHtml('cPiece', `${p.ar} — ${p.code}<small>${p.en}</small>`);
-        setHtml('cMetal', `${metal.ar}<small>${metal.en}</small>`);
-        setHtml('cStones', `${p.stonesAr}<small>${p.stonesEn}</small>`);
-        setHtml('cInspo', `${p.inspoAr}<small>${p.inspoEn}</small>`);
+        setHtml('cPiece', `${escapeHtml(p.ar)} — ${escapeHtml(p.code)}<small>${escapeHtml(p.en)}</small>`);
+        setHtml('cMetal', `${escapeHtml(metal.ar)}<small>${escapeHtml(metal.en)}</small>`);
+        setHtml('cStones', `${escapeHtml(p.stonesAr)}<small>${escapeHtml(p.stonesEn)}</small>`);
+        setHtml('cInspo', `${escapeHtml(p.inspoAr)}<small>${escapeHtml(p.inspoEn)}</small>`);
 
         const chainGroup = document.getElementById('chainGroup');
         const chainRow = document.getElementById('cChainRow');
@@ -174,10 +177,10 @@ function updateCertificate() {
             if (chainRow) chainRow.style.display = '';
             const chainPart = chain === 'none' ? 'بدون سلسلة' : `${chain} سم`;
             const chainPartEn = chain === 'none' ? 'Without chain' : `${chain} cm`;
-            setHtml('cChain', `${chainPart} · ${chainType.ar}<small>${chainPartEn} · ${chainType.en}</small>`);
+            setHtml('cChain', `${escapeHtml(chainPart)} · ${escapeHtml(chainType.ar)}<small>${escapeHtml(chainPartEn)} · ${escapeHtml(chainType.en)}</small>`);
 
             if (charmsRow) charmsRow.style.display = '';
-            setHtml('cCharms', `${charmCount} <small>${charmCount} charm(s)</small>`);
+            setHtml('cCharms', `${escapeHtml(charmCount)} <small>${escapeHtml(charmCount)} charm(s)</small>`);
 
             updateNeckGuide(chain === 'none' ? null : chain, lang);
         } else {
@@ -214,12 +217,12 @@ function updateOrderSummary(p, metal, chain, chainType, charmCount, certName) {
     const en = certLang() === 'en';
     const chainText = chain === 'none' ? (en ? 'Without chain' : 'بدون سلسلة') : `${chain} ${en ? 'cm' : 'سم'}`;
     const chainLine = p.chain
-        ? `<br><b>${en ? 'Chain' : 'السلسلة'}:</b> ${chainText} (${en ? chainType.en : chainType.ar}) · <b>${en ? 'Charms' : 'التعليقات'}:</b> ${charmCount}`
+        ? `<br><b>${en ? 'Chain' : 'السلسلة'}:</b> ${escapeHtml(chainText)} (${escapeHtml(en ? chainType.en : chainType.ar)}) · <b>${en ? 'Charms' : 'التعليقات'}:</b> ${escapeHtml(charmCount)}`
         : '';
     const nameLine = certName ? `<br><b>${en ? 'Certificate name' : 'الاسم على الشهادة'}:</b> ${escapeHtml(certName)}` : '';
 
-    box.innerHTML = `<b>${en ? 'Your selection' : 'اختياركِ'}:</b> ${en ? p.en : p.ar} (${p.code})
-        <br><b>${en ? 'Metal' : 'المعدن'}:</b> ${en ? metal.en : metal.ar}${chainLine}${nameLine}
+    box.innerHTML = `<b>${en ? 'Your selection' : 'اختياركِ'}:</b> ${escapeHtml(en ? p.en : p.ar)} (${escapeHtml(p.code)})
+        <br><b>${en ? 'Metal' : 'المعدن'}:</b> ${escapeHtml(en ? metal.en : metal.ar)}${chainLine}${nameLine}
         <br><a href="#customize">${en ? 'Edit selection' : 'تعديل الاختيار'}</a>`;
 
     const nameInput = document.getElementById('nameInput');
@@ -281,6 +284,9 @@ async function sendTaleedMessage(userMessage) {
 
     if (!response.ok) throw new Error('تعذر الاتصال بالمساعد حالياً');
     const data = await response.json();
+    if (!data || typeof data.reply !== 'string') {
+        throw new Error('لم يتم استلام رد صالح من المساعد');
+    }
     return data.reply;
 }
 
@@ -315,11 +321,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatWindow = document.getElementById('chat-window');
 
     if (chatToggle && chatClose && chatWindow) {
+        chatWindow.classList.remove('open', 'is-open');
+        chatWindow.hidden = true;
+
         chatToggle.addEventListener('click', () => {
             chatWindow.hidden = false;
+            chatWindow.classList.add('open', 'is-open');
             chatToggle.style.display = 'none';
         });
         chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('open', 'is-open');
             chatWindow.hidden = true;
             chatToggle.style.display = 'inline-block';
         });
@@ -335,6 +346,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!text) return;
 
         input.value = '';
+        if (sendBtn) sendBtn.disabled = true;
+
         const userDiv = document.createElement('div');
         userDiv.className = 'user-msg';
         userDiv.textContent = text;
@@ -351,9 +364,11 @@ document.addEventListener('DOMContentLoaded', () => {
             botDiv.textContent = reply;
         } catch (err) {
             botDiv.classList.add('error');
-            botDiv.textContent = err.message;
+            botDiv.textContent = err?.message || 'حدث خطأ غير متوقع';
+        } finally {
+            if (sendBtn) sendBtn.disabled = false;
+            messagesBox.scrollTop = messagesBox.scrollHeight;
         }
-        messagesBox.scrollTop = messagesBox.scrollHeight;
     }
 
     if (sendBtn && input && messagesBox) {
