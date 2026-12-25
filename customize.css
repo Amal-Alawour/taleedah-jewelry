@@ -141,10 +141,13 @@ header {
 /* قسم التخصيص والشهادة */
 #customize,
 .customize-section {
+    position: relative;
+    z-index: 1;
     max-width: 1220px;
     margin: 0 auto;
     padding: 64px 20px;
     isolation: isolate;
+    background: var(--t-ivory);
 }
 
 .customize-grid,
@@ -178,16 +181,33 @@ header {
 }
 
 .certificate {
+    direction: rtl;
+    text-align: center;
+    padding: 36px 28px;
+    border: 1px solid var(--t-gold-soft);
     border-radius: var(--t-radius);
     overflow: hidden;
     box-shadow: 0 22px 50px rgba(14, 26, 20, 0.14);
     background: var(--t-card);
 }
 
+.certificate img {
+    max-width: 100%;
+    height: auto;
+}
+
+.certificate h1,
+.certificate h2,
+.certificate h3,
+.certificate p {
+    margin: 0 0 8px;
+}
+
 .cert-table {
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
+    margin: 20px 0;
 }
 
 .cert-table th,
@@ -195,6 +215,13 @@ header {
     word-break: break-word;
     overflow-wrap: anywhere;
     vertical-align: top;
+    padding: 8px 10px;
+    text-align: start;
+    border-bottom: 1px solid var(--t-gold-soft);
+}
+
+.cert-table th > * {
+    margin-inline-end: 6px;
 }
 
 .cert-footer,
@@ -413,34 +440,9 @@ header {
         margin: 24px auto 100px;
     }
 }
-.tl-certificate {
-  position: relative;
-  z-index: 10;
-  isolation: isolate;
-  box-sizing: border-box;
-  width: min(92%, 640px);
-  margin: 32px auto;
-  padding: 40px 32px;
-  background: #fff;
-  border-radius: 16px;
-  text-align: center;
-  direction: rtl;
-  overflow: hidden;
-}
 
-.tl-certificate img {
-  position: static;
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-inline: auto;
-}
-
-/* القسم الذي يحتوي البطاقة */
-.tl-certificate-section {
-  position: relative;
-  clear: both;
-  overflow: hidden;
-  padding: 24px 0;
-  background: #f9f7f2; /* يغطي ما خلفه */
+@media (max-width: 600px) {
+    .certificate {
+        padding: 24px 16px;
+    }
 }
