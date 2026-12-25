@@ -413,3 +413,34 @@ header {
         margin: 24px auto 100px;
     }
 }
+.tl-certificate {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(92%, 640px);
+  margin: 32px auto;
+  padding: 40px 32px;
+  background: #fff;
+  border-radius: 16px;
+  text-align: center;
+  direction: rtl;
+  overflow: hidden;
+}
+
+.tl-certificate img {
+  position: static;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* القسم الذي يحتوي البطاقة */
+.tl-certificate-section {
+  position: relative;
+  clear: both;
+  overflow: hidden;
+  padding: 24px 0;
+  background: #f9f7f2; /* يغطي ما خلفه */
+}
